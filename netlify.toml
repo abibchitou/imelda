@@ -1,0 +1,6 @@
+[build]
+  command = "npm run build"
+  # Ne pas définir de "publish" : Netlify gère Next.js avec son runtime.
+
+[build.environment]
+  NODE_VERSION = "20"

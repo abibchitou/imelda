@@ -1,0 +1,289 @@
+@import "tailwindcss";
+
+/* Palette : papier chaud, noir profond, orange vif */
+@theme {
+  --color-paper: #f3f0eb; /* fond principal */
+  --color-card: #e8e3da; /* surfaces des cartes */
+  --color-ink: #111111; /* texte et aplats noirs */
+  --color-mute: #5f5b55; /* texte secondaire (contraste ≥ 4,5:1 sur le papier) */
+  --color-accent: #d9500f; /* orange : mots clés, boutons, filets */
+}
+
+@theme {
+  --font-sans: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  --font-serif: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  --font-display: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  --font-script: "Manrope Variable", "Manrope", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #f3f0eb;
+    color: #111111;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background-color: #d9500f;
+    color: #ffffff;
+  }
+  :focus-visible {
+    outline: 2px solid #d9500f;
+    outline-offset: 3px;
+  }
+  em {
+    font-style: normal;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+/* ───────── Mise en page ───────── */
+.page-frame {
+  margin-inline: auto;
+  max-width: 90rem;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .page-frame {
+    padding-inline: 2.5rem;
+  }
+}
+.grid-asym {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1.25rem;
+}
+@media (min-width: 768px) {
+  .grid-asym {
+    column-gap: 2rem;
+  }
+}
+
+/* ───────── Filets ───────── */
+.rule {
+  height: 1px;
+  width: 100%;
+  background: rgba(17, 17, 17, 0.15);
+}
+.rule-strong {
+  height: 1px;
+  width: 100%;
+  background: #111111;
+}
+.rule-accent {
+  height: 2px;
+  width: 3rem;
+  background: #d9500f;
+}
+
+/* ───────── Typographie : grotesque grasse ───────── */
+
+/* Petite étiquette de section : tiret orange + capitales */
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5f5b55;
+}
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #111111;
+}
+.label::before {
+  content: "";
+  width: 1.75rem;
+  height: 2px;
+  background: #d9500f;
+}
+.meta-strong {
+  color: #111111;
+}
+
+.section-title {
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  font-size: clamp(2.25rem, 5.6vw, 4.75rem);
+}
+.section-title em {
+  color: #d9500f;
+}
+
+/* Titre d'œuvre en casse de phrase */
+.title-soft {
+  text-transform: lowercase;
+}
+.title-soft::first-letter {
+  text-transform: uppercase;
+}
+
+.caps-spaced {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ───────── Boutons et liens ───────── */
+.btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 9999px;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, gap 0.3s ease;
+}
+.btn-primary {
+  background: #d9500f;
+  color: #ffffff;
+}
+.btn-primary:hover {
+  background: #111111;
+  gap: 1rem;
+}
+.btn-ghost {
+  border: 1px solid #111111;
+  color: #111111;
+}
+.btn-ghost:hover {
+  background: #111111;
+  color: #f3f0eb;
+}
+.btn-circle {
+  display: inline-flex;
+  height: 3rem;
+  width: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(17, 17, 17, 0.35);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.btn-circle:hover {
+  background: #111111;
+  color: #f3f0eb;
+}
+
+.link-text {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 2px solid #d9500f;
+  padding-block: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: color 0.3s ease, gap 0.3s ease;
+}
+.link-text:hover {
+  color: #d9500f;
+  gap: 1.1rem;
+}
+
+/* ───────── Images et cartes ───────── */
+.plate {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: #e8e3da;
+}
+.plate img {
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+a:hover > .plate img,
+a:focus-visible > .plate img,
+.plate-link:hover img,
+.plate-link:focus-visible img {
+  transform: scale(1.04);
+}
+.plate-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  text-align: center;
+  background: #e8e3da;
+}
+.plate-empty::before {
+  content: "";
+  position: absolute;
+  inset: 0.75rem;
+  border: 1px dashed rgba(17, 17, 17, 0.22);
+  border-radius: 1rem;
+}
+
+.scrim-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(17, 17, 17, 0.78) 0%, rgba(17, 17, 17, 0.2) 45%, rgba(17, 17, 17, 0) 70%);
+  pointer-events: none;
+}
+
+.surface-card {
+  border-radius: 1.5rem;
+  background: #e8e3da;
+}
+.surface-dark {
+  border-radius: 1.5rem;
+  background: #111111;
+  color: #f3f0eb;
+}
+
+.drop-cap::first-letter {
+  float: left;
+  font-size: 4.6em;
+  font-weight: 800;
+  line-height: 0.8;
+  padding: 0.05em 0.1em 0 0;
+  color: #d9500f;
+}
+
+/* Informations visibles au survol (toujours visibles sur écran tactile) */
+@media (hover: hover) {
+  .reveal-on-hover {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .group:hover .reveal-on-hover,
+  .group:focus-visible .reveal-on-hover {
+    opacity: 1;
+  }
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.025em;
+}
+
+}
