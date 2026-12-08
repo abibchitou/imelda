@@ -43,6 +43,7 @@ export interface Project {
   featuredOnHome: boolean;
   year: string | null; // null = à renseigner
   shortNature: string;
+  coverRatio?: "landscape" | "square" | "portrait"; // forme du visuel sur la page de l'œuvre (défaut : paysage)
   coverCredit?: string; // crédit photographique du visuel, affiché sous l'image
   coverImage: string | null; // ex: "/images/projects/okoro.jpg"
   synopsis: string | null;
@@ -160,7 +161,8 @@ export const projects: Project[] = [
     featuredOnHome: false,
     year: null,
     shortNature: "Œuvre audiovisuelle",
-    coverImage: null,
+    coverImage: "/images/projects/mariam.jpg",
+    coverRatio: "square",
     synopsis: null,
     imeldaContribution: null,
     contributionStatus: "to-confirm",
@@ -187,7 +189,8 @@ export const projects: Project[] = [
     featuredOnHome: true,
     year: null,
     shortNature: "Textes d'accompagnement pour photographie narrative",
-    coverImage: null,
+    coverImage: "/images/projects/born-queens.jpg",
+    coverRatio: "square",
     synopsis: null,
     imeldaContribution: "Rédaction des textes accompagnant les photographies",
     contributionStatus: "confirmed",
@@ -236,7 +239,8 @@ export const projects: Project[] = [
     featuredOnHome: false,
     year: null,
     shortNature: "Production sonore & échanges",
-    coverImage: null,
+    coverImage: "/images/projects/talk-zone.jpg",
+    coverRatio: "portrait",
     synopsis: null,
     imeldaContribution: null,
     contributionStatus: "to-confirm",

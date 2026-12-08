@@ -12,10 +12,18 @@ interface FormState {
 
 type Status = "idle" | "sending" | "success" | "error";
 
+const SUBJECT_SUGGESTIONS = [
+  "Collaboration d’écriture",
+  "Film",
+  "Série",
+  "Animation",
+  "Podcast",
+];
+
 const EMPTY_FORM: FormState = { name: "", email: "", subject: "", message: "" };
 
 const fieldClass =
-  "mt-1 w-full rounded-none border-0 border-b border-ink/40 bg-transparent px-0 py-3 text-base text-ink placeholder:text-mute focus:border-ink focus:outline-none aria-[invalid=true]:border-accent";
+  "mt-2 w-full rounded-xl border border-ink/15 bg-paper px-4 py-3.5 text-base text-ink placeholder:text-mute transition-colors focus:border-ink focus:bg-white focus:outline-none aria-[invalid=true]:border-accent";
 const labelClass = "meta block";
 
 export function ContactForm() {
@@ -68,9 +76,11 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div role="status" className="border-t border-ink/30 pt-8">
-        <CircleCheck className="h-7 w-7 text-accent" aria-hidden="true" />
-        <h3 className="mt-4 font-serif font-extrabold text-4xl text-ink">Message envoyé</h3>
+      <div role="status" className="py-6">
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-white">
+          <CircleCheck className="h-7 w-7" aria-hidden="true" />
+        </span>
+        <h3 className="mt-6 text-3xl font-extrabold tracking-[-0.03em] text-ink">Message envoyé</h3>
         <p className="mt-3 text-sm leading-relaxed text-mute">
           Merci {form.name}. Votre message « {form.subject} » a bien été transmis à Imelda
           BATAMOUSSI, qui vous répondra à l’adresse {form.email}.
@@ -82,7 +92,7 @@ export function ContactForm() {
             setForm(EMPTY_FORM);
             setErrors({});
           }}
-          className="mt-6 min-h-11 rounded-none border border-ink/40 px-5 py-2.5 text-sm text-ink hover:border-ink"
+          className="btn btn-ghost mt-6"
         >
           Écrire un autre message
         </button>
@@ -92,6 +102,30 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-6">
+      <div>
+        <p className="meta">Votre projet concerne</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {SUBJECT_SUGGESTIONS.map((suggestion) => {
+            const isActive = form.subject === suggestion;
+            return (
+              <button
+                key={suggestion}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setForm({ ...form, subject: suggestion })}
+                className={`min-h-10 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+                  isActive
+                    ? "border-ink bg-ink text-paper"
+                    : "border-ink/20 text-ink hover:border-ink"
+                }`}
+              >
+                {suggestion}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       <div>
         <label htmlFor="name" className={labelClass}>
           Nom complet
@@ -201,7 +235,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="min-h-12 rounded-none border border-ink bg-ink px-8 py-3.5 text-sm font-medium tracking-[0.08em] text-paper transition-colors hover:bg-transparent hover:text-ink disabled:cursor-not-allowed disabled:opacity-60"
+        className="btn btn-primary w-full justify-center disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
         {status === "sending" ? "Envoi en cours…" : "Envoyer le message"}
       </button>

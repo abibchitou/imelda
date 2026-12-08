@@ -30,14 +30,20 @@ export const siteConfig = {
   contactCta: "Et si nous racontions une nouvelle histoire ?",
   // Variables d'environnement à renseigner dès réception des coordonnées exactes
   contact: {
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || null,
+    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "ibatamoussi013@gmail.com",
     phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || null,
-    whatsapp: process.env.NEXT_PUBLIC_CONTACT_WHATSAPP || null,
+    // Numéro WhatsApp : 01 52 26 10 20 (format international Bénin : +229 01 52 26 10 20)
+    whatsapp: process.env.NEXT_PUBLIC_CONTACT_WHATSAPP || "https://wa.me/2290152261020",
   },
   socials: [
+    // Imel D'Art : nom d'artiste d'Imelda
+    {
+      label: "Facebook",
+      href: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK || "https://www.facebook.com/imel.d.art.149715",
+    },
+    { label: "TikTok", href: process.env.NEXT_PUBLIC_SOCIAL_TIKTOK || "https://www.tiktok.com/@imel.dart" },
     { label: "Instagram", href: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM || null },
     { label: "LinkedIn", href: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || null },
-    { label: "TikTok", href: process.env.NEXT_PUBLIC_SOCIAL_TIKTOK || null },
     { label: "YouTube", href: process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE || null },
   ] as SocialLink[],
   media: {

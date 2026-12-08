@@ -86,7 +86,13 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 ? `Visuel principal de ${project.title}`
                 : `Emplacement du visuel principal de ${project.title}`
             }
-            ratio="aspect-[4/3] md:aspect-[21/9]"
+            ratio={
+              project.coverRatio === "portrait"
+                ? "aspect-[2/3] max-w-md"
+                : project.coverRatio === "square"
+                  ? "aspect-square max-w-2xl"
+                  : "aspect-[4/3] md:aspect-[21/9]"
+            }
             sizes="(max-width: 1536px) 100vw, 1536px"
             priority
             label={project.title}
@@ -94,7 +100,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           />
         </RevealFrame>
         {project.coverCredit && project.coverImage && (
-          <p className="meta mt-3 text-right">Photographie : {project.coverCredit}</p>
+          <p className="meta mt-3">Photographie : {project.coverCredit}</p>
         )}
 
         {/* Texte de revue : colonne de métadonnées + présentation */}
