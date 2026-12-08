@@ -6,7 +6,6 @@ import { getFeaturedProjects, projects } from "@/data/projects";
 import type { ProjectCategory } from "@/data/projects";
 import { Hero } from "@/components/hero/Hero";
 import { ProjectCard } from "@/components/projects/ProjectCard";
-import { Plate } from "@/components/ui/Plate";
 import { Reveal } from "@/components/animations/Reveal";
 
 const formats: Array<{ category: ProjectCategory; text: string; icon: LucideIcon }> = [
@@ -56,50 +55,54 @@ export default function HomePage() {
     <div>
       <Hero />
 
-      {/* À propos */}
+      {/* À propos : panneau encadré et citation */}
       <section className="page-frame pt-24 lg:pt-36" aria-labelledby="apropos-titre">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <Reveal className="lg:col-span-5">
-            <Plate
-              src="/images/parcours/residence-tchitchavi-2026.jpg"
-              alt="Imelda BATAMOUSSI recevant son attestation de participation à la Résidence Tchitchavi"
-              ratio="aspect-[4/3]"
-              sizes="(max-width: 1024px) 100vw, 40vw"
-            >
-              <span className="absolute left-4 top-4 rounded-full bg-black/80 px-4 py-2 text-xs font-bold text-white">
-                Résidence Tchitchavi, 2026
-              </span>
-            </Plate>
-          </Reveal>
-
-          <Reveal className="lg:col-span-6 lg:col-start-7">
-            <p className="label">À propos</p>
-            <h2 id="apropos-titre" className="section-title mt-5 !text-[clamp(1.9rem,4vw,3.25rem)]">
-              Écrire des récits <em>ancrés dans l’humain</em>.
-            </h2>
-            <p className="mt-6 max-w-xl text-base leading-[1.8] text-mute">
-              Sensible aux histoires qui révèlent la complexité des rapports humains et les
-              réalités de nos sociétés, je puise mon inspiration dans les expériences humaines, les
-              imaginaires et les héritages culturels.
-            </p>
-            <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-ink/15 pt-6">
-              {stats.map((stat) => (
-                <div key={stat.label}>
-                  <dt className="sr-only">{stat.label}</dt>
-                  <dd className="text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl">{stat.value}</dd>
-                  <p className="mt-1 text-xs text-mute" aria-hidden="true">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-8">
-              <Link href="/about" className="link-text">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+          <Reveal className="lg:col-span-6">
+            <div className="rounded-[2rem] border border-accent/60 bg-card p-8 sm:p-12">
+              <h2 id="apropos-titre" className="label">
+                À propos
+              </h2>
+              <p className="mt-7 text-[0.95rem] leading-[1.85] text-ink/80">
+                Formée en réalisation télévision et cinéma à l’Institut Supérieur des Métiers de
+                l’Audiovisuel (ISMA), où j’ai bénéficié d’une bourse d’études de Netflix, j’ai
+                choisi de faire de l’écriture scénaristique mon principal domaine d’expression
+                professionnelle.
+              </p>
+              <p className="mt-8 font-quote text-5xl font-medium italic leading-none text-accent">
+                Imelda Batamoussi
+              </p>
+              <Link href="/about" className="link-text mt-6">
                 Lire le portrait complet <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </Reveal>
+
+          <Reveal className="lg:col-span-5 lg:col-start-8">
+            <blockquote className="border-l-2 border-accent pl-8">
+              <span className="font-quote text-7xl leading-none text-accent" aria-hidden="true">
+                “
+              </span>
+              <p className="-mt-4 font-quote text-3xl font-medium italic leading-[1.2] sm:text-[2.5rem]">
+                Sensible aux histoires qui révèlent la complexité des rapports humains et les
+                réalités de nos sociétés, je puise mon inspiration dans les expériences humaines,
+                les imaginaires et les héritages culturels.
+              </p>
+            </blockquote>
+          </Reveal>
         </div>
+
+        <dl className="mt-14 grid grid-cols-3 gap-4 border-t border-ink/15 pt-8 lg:max-w-xl">
+          {stats.map((stat) => (
+            <div key={stat.label}>
+              <dt className="sr-only">{stat.label}</dt>
+              <dd className="text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl">{stat.value}</dd>
+              <p className="mt-1 text-xs text-mute" aria-hidden="true">
+                {stat.label}
+              </p>
+            </div>
+          ))}
+        </dl>
       </section>
 
       {/* Formats : cartes arrondies */}

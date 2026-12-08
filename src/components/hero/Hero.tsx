@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
 import { Plate } from "@/components/ui/Plate";
-import { Reveal } from "@/components/animations/Reveal";
+import { Reveal, RevealFrame } from "@/components/animations/Reveal";
 
 export function Hero() {
   return (
@@ -44,6 +44,7 @@ export function Hero() {
           >
             ✳
           </span>
+          <RevealFrame className="relative z-[1]">
           <Plate
             src={siteConfig.media.heroPortrait}
             alt="Imelda BATAMOUSSI, scénariste et autrice"
@@ -54,6 +55,7 @@ export function Hero() {
             objectPosition="50% 20%"
             hint="Portrait principal : siteConfig.media.heroPortrait"
           />
+          </RevealFrame>
         </div>
       </div>
     </section>

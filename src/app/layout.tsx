@@ -4,6 +4,10 @@ import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { siteConfig } from "@/data/site-config";
 import "@fontsource-variable/manrope/index.css";
+import "@fontsource/cormorant-garamond/latin-400.css";
+import "@fontsource/cormorant-garamond/latin-500.css";
+import "@fontsource/cormorant-garamond/latin-400-italic.css";
+import "@fontsource/cormorant-garamond/latin-500-italic.css";
 import "./globals.css";
 
 export const viewport: Viewport = {

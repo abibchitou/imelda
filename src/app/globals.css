@@ -13,6 +13,8 @@
   --font-sans: "Manrope Variable", "Manrope", system-ui, sans-serif;
   --font-serif: "Manrope Variable", "Manrope", system-ui, sans-serif;
   --font-display: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  /* Police d'édition : citations et signature uniquement */
+  --font-quote: "Cormorant Garamond", Georgia, serif;
   --font-script: "Manrope Variable", "Manrope", system-ui, sans-serif;
 }
 
