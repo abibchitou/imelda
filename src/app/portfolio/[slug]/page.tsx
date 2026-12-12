@@ -111,6 +111,12 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 <dt className="meta">Format</dt>
                 <dd className="mt-1 text-sm text-ink">{project.format}</dd>
               </div>
+              {project.genre && (
+                <div className="border-b border-ink/15 py-3">
+                  <dt className="meta">Genre</dt>
+                  <dd className="mt-1 text-sm text-ink">{project.genre}</dd>
+                </div>
+              )}
               {contribution && (
                 <div className="border-b border-ink/15 py-3">
                   <dt className="meta">Contribution d’Imelda</dt>

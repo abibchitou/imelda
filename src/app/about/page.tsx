@@ -32,11 +32,11 @@ export default function AboutPage() {
                 alt="Portrait professionnel d'Imelda BATAMOUSSI"
                 ratio="aspect-[3/4]"
                 sizes="(max-width: 1024px) 90vw, 32vw"
-                label="Imelda Batamoussi"
+                label="IMELDA BATAMOUSSI"
                 hint="Portrait professionnel à intégrer : siteConfig.media.aboutPortrait"
               />
             </RevealFrame>
-            <p className="meta mt-3">Imelda Batamoussi — {siteConfig.location}</p>
+            <p className="meta mt-3">IMELDA BATAMOUSSI — {siteConfig.location}</p>
           </div>
 
           <div className="col-span-12 lg:col-span-6 lg:row-start-2">

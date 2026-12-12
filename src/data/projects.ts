@@ -39,6 +39,7 @@ export interface Project {
   slug: string;
   title: string;
   category: ProjectCategory;
+  genre?: "Fiction" | "Documentaire"; // pour le cinéma ; un documentaire pourra être ajouté ici plus tard
   format: string;
   featuredOnHome: boolean;
   year: string | null; // null = à renseigner
@@ -71,6 +72,7 @@ export const projects: Project[] = [
     slug: "okoro",
     title: "OKORO",
     category: "Cinéma",
+    genre: "Fiction",
     format: "Long-métrage",
     featuredOnHome: true,
     year: null,
@@ -104,6 +106,7 @@ export const projects: Project[] = [
     slug: "antan",
     title: "ANTAN",
     category: "Cinéma",
+    genre: "Fiction",
     format: "Long-métrage",
     featuredOnHome: true,
     year: null,
@@ -157,6 +160,7 @@ export const projects: Project[] = [
     slug: "mariam",
     title: "MARIAM",
     category: "Cinéma",
+    genre: "Fiction",
     format: "Format à confirmer",
     featuredOnHome: false,
     year: null,
@@ -188,11 +192,11 @@ export const projects: Project[] = [
     format: "Projet de photographie narrative",
     featuredOnHome: true,
     year: null,
-    shortNature: "Textes d'accompagnement pour photographie narrative",
+    shortNature: "Projet de photographie narrative",
     coverImage: "/images/projects/born-queens.jpg",
     coverRatio: "square",
     synopsis: null,
-    imeldaContribution: "Rédaction des textes accompagnant les photographies",
+    imeldaContribution: "Coordinatrice et scénariste",
     contributionStatus: "confirmed",
     videos: [
       {
@@ -225,11 +229,11 @@ export const projects: Project[] = [
       },
     ],
     credits: [
-      { role: "Textes & narration écrite", name: "Imelda BATAMOUSSI" },
+      { role: "Coordination & scénario", name: "Imelda BATAMOUSSI" },
       { role: "Photographie / Direction visuelle", name: null },
     ],
     editorialNotes:
-      "Imelda BATAMOUSSI intervient exclusivement comme autrice des textes qui accompagnent les photographies. Ne pas la présenter comme réalisatrice ou photographe.",
+      "Imelda BATAMOUSSI : coordinatrice et scénariste (confirmé par elle). Ne pas lui attribuer la photographie ni la réalisation.",
   },
   {
     slug: "talk-zone",

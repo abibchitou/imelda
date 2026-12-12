@@ -9,11 +9,11 @@ import { ProjectCard } from "@/components/projects/ProjectCard";
 import { Reveal } from "@/components/animations/Reveal";
 
 const formats: Array<{ category: ProjectCategory; text: string; icon: LucideIcon }> = [
-  { category: "Cinéma", text: "Longs-métrages et courts-métrages de fiction.", icon: Clapperboard },
+  { category: "Cinéma", text: "Fiction / documentaire : longs et courts-métrages.", icon: Clapperboard },
   { category: "Séries", text: "Séries audiovisuelles et web-séries.", icon: Tv },
   { category: "Animation", text: "Développement de projets de séries d’animation.", icon: Shapes },
   { category: "Podcast", text: "Productions sonores et podcasts.", icon: Mic },
-  { category: "Photographie narrative", text: "Textes accompagnant des projets photographiques.", icon: Camera },
+  { category: "Photographie narrative", text: "Coordination et écriture de projets photographiques.", icon: Camera },
 ];
 
 // Parcours : uniquement des faits fournis par Imelda (biographie, liste ISMA, attestation)
@@ -69,8 +69,8 @@ export default function HomePage() {
                 choisi de faire de l’écriture scénaristique mon principal domaine d’expression
                 professionnelle.
               </p>
-              <p className="mt-8 font-quote text-5xl font-medium italic leading-none text-accent">
-                Imelda Batamoussi
+              <p className="mt-8 font-quote text-4xl font-medium italic leading-none tracking-[0.04em] text-accent sm:text-5xl">
+                IMELDA BATAMOUSSI
               </p>
               <Link href="/about" className="link-text mt-6">
                 Lire le portrait complet <ArrowRight className="h-4 w-4" aria-hidden="true" />

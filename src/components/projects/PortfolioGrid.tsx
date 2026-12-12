@@ -20,6 +20,7 @@ const layouts = [
 
 export function PortfolioGrid({ projects }: { projects: Project[] }) {
   const [active, setActive] = useState<Filter>("Tout");
+  const [genre, setGenre] = useState<"Tout" | "Fiction" | "Documentaire">("Tout");
 
   // On ne propose que les catégories qui contiennent au moins un projet
   const availableCategories = portfolioCategories.filter(
@@ -37,12 +38,20 @@ export function PortfolioGrid({ projects }: { projects: Project[] }) {
 
   const select = (category: Filter) => {
     setActive(category);
+    setGenre("Tout");
     const url = category === "Tout" ? "/portfolio" : `/portfolio?categorie=${encodeURIComponent(category)}`;
     window.history.replaceState(null, "", url);
   };
 
-  const visibleProjects =
+  const byCategory =
     active === "Tout" ? projects : projects.filter((project) => project.category === active);
+  // Sous-filtre Fiction / Documentaire : visible uniquement quand les deux genres existent
+  const cinemaGenres = new Set(
+    projects.filter((p) => p.category === "Cinéma" && p.genre).map((p) => p.genre)
+  );
+  const showGenreFilter = active === "Cinéma" && cinemaGenres.size > 1;
+  const visibleProjects =
+    showGenreFilter && genre !== "Tout" ? byCategory.filter((p) => p.genre === genre) : byCategory;
 
   return (
     <div>
@@ -71,6 +80,25 @@ export function PortfolioGrid({ projects }: { projects: Project[] }) {
           );
         })}
       </div>
+
+      {showGenreFilter && (
+        <div role="group" aria-label="Filtrer le cinéma par genre" className="mt-4 flex flex-wrap gap-2">
+          {(["Tout", "Fiction", "Documentaire"] as const).map((g) => (
+            <button
+              key={g}
+              type="button"
+              aria-pressed={genre === g}
+              onClick={() => setGenre(g)}
+              className={cn(
+                "min-h-10 rounded-full border px-4 py-2 text-sm font-semibold transition-colors",
+                genre === g ? "border-ink bg-ink text-paper" : "border-ink/20 hover:border-ink"
+              )}
+            >
+              {g}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="grid-asym mt-16 items-start gap-y-14 md:gap-y-12">
         <AnimatePresence mode="popLayout">

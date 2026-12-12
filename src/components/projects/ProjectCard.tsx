@@ -74,7 +74,7 @@ export function ProjectCard({
         <div className="mt-3 flex items-baseline justify-between gap-4">
           <p className="meta">
             {number && <span className="meta-strong">{number} — </span>}
-            {project.category}
+            {project.category}{project.genre ? ` · ${project.genre}` : ""}
           </p>
         </div>
       )}
